@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF_8">
+        <meta name="viewpoint" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#dceefa">
+        <title>Keep the Fire Burning</title>
+        <link rel="stylesheet" href="./src/style.css">
+    </head>
+    <body>
+        <main class="world" aria-label="Forest campfire">
+            <div class="sun" aria-hidden="true"></div>
+            <div class="hill hill--back" aria-hidden="true"></div>
+            <div class="hill hill--front" aria-hidden=""true></div>
+            <div class="ground" aria-hidden="true"></div>
+
+            <div class="tree tree--far-left" aria-hidden="true">
+                <span class="tree_trunk"></span>
+                <span class="tree_crown tree_crown--top"></span>
+                <span class="tree_crown tree_crown--middle"></span>
+                <span class="tree_crown tree_crown--lower"></span>
+            </div>
+            <div class="tree tree--left" aria-hidden="true">
+                <span class="tree_trunk"></span>
+                <span class="tree_crown tree_crown--top"></span>
+                <span class="tree_crown tree_crown--middle"></span>
+                <span class="tree_crown tree_crown--lower"></span>
+            </div>
+            <div class="tree tree--right" aria-hidden="true">
+                <span class="tree_trunk"></span>
+                <span class="tree_crown tree_crown--top"></span>
+                <span class="tree_crown tree_crown--middle"></span>
+                <span class="tree_crown tree_crown--lower"></span> 
+            </div>
+            <div class="tree tree--far-right" aria-hidden="true">
+                <span class="tree_trunk"></span>
+                <span class="tree_crown tree_crown--top"></span>
+                <span class="tree_crown tree_crown--middle"></span>
+                <span class="tree_crown tree_crown--lower"></span>
+            </div>
+
+            <div class="fire" role="img" aria-label="Campfire">
+                <span class="fire_flame fire_flame--outer"></span>
+                <span class="fire_flame fire_flame--middle"></span>
+                <span class="fire_flame fire_flame--inner"></span>
+                <span class="fire_log fire_log--one"></span>
+                <span class="fire_log fire_log--two"></span>
+                <span class="fire_stone fire_stone--one"></span>
+                <span class="fire_stone fire_stone--two"></span>
+                <span class="fire_stone fire_stone--three"></span>
+                <span class="fire_stone fire_stone--four"></span>
+            </div>
+            <div
+                class="fire-meter"
+                role="meter"
+                aria-lable="Campfire warmth"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="100"
+            >
+                <div class="fire-meter_fill"></div>
+            </div>
+        </main>
+    </body>
+</html>

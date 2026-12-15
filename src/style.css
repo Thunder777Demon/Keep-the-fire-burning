@@ -1,0 +1,243 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-width: 320px;
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    overflow: hidden;
+    background: #dceefa;
+}
+
+.world {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background: linear-gradient(#dceefa 0 54%, #cfe5c4 54% 100%);
+}
+
+.sun {
+    position: absolute;
+    top: 9%;
+    right: 12%;
+    width: clamp(42px, 7vw, 76px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff1c8;
+}
+
+.hill {
+    position: absolute;
+    z-index: 0;
+    bottom: 34%;
+    height: 24%;
+    border-radius: 50% 50% 0 0;
+}
+
+.hill--back {
+    left: -12%;
+    width: 72%;
+    background: #c9e2bc;
+}
+
+.hill--front {
+    right: -14%;
+    bottom: 32%;
+    width: 76%;
+    height: 27%;
+    background: #bddaaf;
+}
+
+.ground {
+    position: absolute;
+    z-index: 1;
+    inset: 54% 0 0;
+    background: 
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 54px,
+            #9d7c5720 54px 57px
+        ),
+        linear-gradient(#c6e0b7 0 16%, #e6d1b4 16% 100%);
+}
+
+.tree {
+    position: absolute;
+    z-index: 2;
+    bottom: 12%;
+    width: 84px;
+    height: 176px;
+    transform-origin: bottom center;
+}
+
+.tree--far-left {
+    left: 7%;
+    transform: scale(0.7);
+}
+
+.tree--left {
+    left: 24%;
+    transform: scale(0.88);
+}
+
+.tree--right {
+    right: 24%;
+    transform: scale(0.88);
+}
+
+.tree-free-right {
+    right: 7%;
+    transform: scale(0.7);
+}
+
+.tree_trunk {
+    position: absolute;
+    z-index: 0;
+    bottom: 0;
+    left: 39%;
+    width: 22%;
+    height: 32%;
+    background: #b88d62;
+}
+
+.tree_crown {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    background: #94bd82;
+    transform: translateX(-50%);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.tree_crown--top {
+    top: 0;
+    width: 42%;
+    height: 40%;
+    background: #a8ca91;
+}
+
+.tree_crown--middle {
+    top: 20%;
+    width: 70%;
+    height: 46%;
+    background: #91b980;
+}
+
+.tree_crown--lower {
+    top: 42%;
+    width: 100%;
+    height: 45%;
+    background: #7fa970;
+}
+
+.fire {
+    position: absolute;
+    z-index: 3;
+    bottom: 12%;
+    left: 50%;
+    width: 120px;
+    height: 138px;
+    transform: translateX(-50%);
+}
+
+.fire_flame {
+    position: absolute;
+    bottom: 38px;
+    left: 50%;
+    clip-path: polygon(50% 0, 70% 33%, 100% 64%, 82% 100%, 18% 100%, 0 64%, 34% 36%);
+    transform: translateX(-50%);
+    animation: flicker 1.2s ease-in-out infinite alternate;
+}
+
+.fire_flame--outer {
+    width: 72px;
+    height: 94px;
+    background: #f29a83;
+}
+
+.fire_flame--middle {
+    bottom: 38px;
+    width: 52px;
+    height: 72px;
+    background: #ffb56f;
+    animation-delay: 0.2s;
+}
+
+.fire_flame--inner {
+    bottom: 38px;
+    width: 29px;
+    height: 48px;
+    background: #ffe09a;
+    animation-delay: 0.335s;
+}
+
+.fire_log {
+    position: absolute;
+    z-index: 2;
+    bottom: 24px;
+    left: 50%;
+    width: 72px;
+    height: 14px;
+    border: 3px solid #a87d58;
+    background: #c49a70;
+}
+
+.fire_log--one {
+    transform: translateX(-50%) rotate(18deg);
+}
+
+.fire_log--two {
+    transform: translateX(-50%) rotate(-18deg);
+}
+
+.fire_stone {
+    position: absolute;
+    bottom: 12px;
+    width: 19px;
+    height: 13px;
+    border-radius: 50%;
+    background: #d2c1a8;
+}
+
+.fire_stone--one { left: 15px; }
+.fire_stone--two { left: 35px; bottom: 5px; }
+.fire_stone--three { right: 35px; bottom: 5px; }
+.fire_stone--four { right: 15px; }
+
+.fire-meter {
+    position: absolute;
+    z-index: 4;
+    top: 18px;
+    left: 18px;
+    width: clamp(130px, 20vw, 190px);
+    height: 18px;
+    padding: 3x;
+    border: 2px solid #cfbea5;
+    background: #ffffffc9;
+}
+
+.fire-meter_fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #f3a093, #ffbd78);
+}
+
+@keyframes flicker {
+    from { transform: translateX(-50%) scaleY(0.96); }
+    to { transform: translateX(-50%) scaleY(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fire_flame {
+        animation: none;
+    }
+}
