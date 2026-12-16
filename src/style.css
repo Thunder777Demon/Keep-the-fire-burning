@@ -294,3 +294,28 @@ body {
 
 .player_leg--left { left: 4px; }
 .player_leg--right { right: 4px; }
+
+.tree.is-nearby {
+    filter: drop-shadow(0 0 10px #f39b45);
+}
+
+.tree.is-nearby::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    width: 96px;
+    height: 28px;
+    transform: translateX(-50%);
+    border: 3px solid #e87932;
+    border-radius: 50%;
+    background: #fff1c888;
+    box-shadow: 0 0 0 3px #fff9, 0 0 18px #ef8a39;
+    animation: tree-target-pulse 0.8s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes tree-target-pulse {
+    form { opacity: 0.7; }
+    to { opacity: 1; }
+}

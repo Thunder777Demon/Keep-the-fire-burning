@@ -9,6 +9,7 @@
     var y = world.clientHeight * 0.17;
     var speed = 220;
     var previousTime = 0;
+    var nearbyTree = null;
 
     function getTerrainTop(screenX) {
         var width = world.clientWidth;
@@ -31,6 +32,45 @@
         }
 
         return top;
+    }
+
+    function updateNearbyTree() {
+        var playerRect = player.getBoundingClientRect();
+        var playerX = playerRect.left + playerRect.width / 2;
+        var playerY = playerRect.bottom;
+        var trees = world.querySelectorAll(".tree");
+        var closestTree = null;
+        var closestDistance = Infinity;
+
+        for (var i = 0; i < trees.length; i++) {
+            var treeRect = trees[i].getBoundingClientRect();
+            var gapX = Math.max(
+                treeRect.left - playerRect.right,
+                playerRect.left - treeRect.right,
+                0
+            );
+            var gapY = Math.max(
+                treeRect.top - playerRect.bottom,
+                playerRect.top - treeRect.bottom,
+                0
+            );
+            var distance = Math.hypot(gapX, gapY);
+
+            if (distance < closestDistance && distance <= 65) {
+                closestTree = trees[i];
+                closestDistance = distance;
+            }
+        }
+
+        if (nearbyTree && nearbyTree !== closestTree) {
+            nearbyTree.classList.remove("is-nearby");
+        }
+
+        if (closestTree) {
+            closestTree.classList.add("is-nearby");
+        }
+
+        nearbyTree = closestTree;
     }
 
     function updatePosition() {
@@ -63,6 +103,7 @@
         y += (vertical / length) * speed * delta;
 
         updatePosition();
+        updateNearbyTree();
         requestAnimationFrame(frame);
     }
 
