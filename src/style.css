@@ -94,7 +94,7 @@ body {
     transform: scale(0.88);
 }
 
-.tree-free-right {
+.tree--far-right {
     right: 7%;
     transform: scale(0.7);
 }
@@ -220,7 +220,7 @@ body {
     left: 18px;
     width: clamp(130px, 20vw, 190px);
     height: 18px;
-    padding: 3x;
+    padding: 3px;
     border: 2px solid #cfbea5;
     background: #ffffffc9;
 }
@@ -241,3 +241,56 @@ body {
         animation: none;
     }
 }
+.player {
+    position: absolute;
+    z-index: 5;
+    bottom: 17%;
+    left: 50%;
+    width: 24px;
+    height: 38px;
+    image-rendering: pixelated;
+}
+
+.player_head,
+.player_body,
+.player_arm,
+.player_leg {
+    position: absolute;
+    display: block;
+}
+
+.player_head {
+    top: 0;
+    left: 7px;
+    width: 10px;
+    height: 10px;
+    background: #e6bd91;
+}
+
+.player_body {
+    top: 11px;
+    left: 5px;
+    width: 14px;
+    height: 14px;
+    background: #82a96f;
+}
+
+.player_arm {
+    top: 12px;
+    width: 5px;
+    height: 12px;
+    background: #e6bd91;
+}
+
+.player_arm--left { left: 0; }
+.player_arm--right { right: 0; }
+
+.player_leg {
+    top: 26px;
+    width: 7px;
+    height: 12px;
+    background: #b88d62;
+}
+
+.player_leg--left { left: 4px; }
+.player_leg--right { right: 4px; }

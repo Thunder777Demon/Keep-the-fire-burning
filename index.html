@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
     <head>
-        <meta charset="UTF_8">
-        <meta name="viewpoint" content="width=device-width, initial-scale=1">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#dceefa">
         <title>Keep the Fire Burning</title>
         <link rel="stylesheet" href="./src/style.css">
@@ -11,7 +11,7 @@
         <main class="world" aria-label="Forest campfire">
             <div class="sun" aria-hidden="true"></div>
             <div class="hill hill--back" aria-hidden="true"></div>
-            <div class="hill hill--front" aria-hidden=""true></div>
+            <div class="hill hill--front" aria-hidden="true"></div>
             <div class="ground" aria-hidden="true"></div>
 
             <div class="tree tree--far-left" aria-hidden="true">
@@ -53,13 +53,22 @@
             <div
                 class="fire-meter"
                 role="meter"
-                aria-lable="Campfire warmth"
+                aria-label="Campfire warmth"
                 aria-valuemin="0"
                 aria-valuemax="100"
                 aria-valuenow="100"
             >
                 <div class="fire-meter_fill"></div>
             </div>
+            <div class="player" role="img" aria-label="Player">
+                <span class="player_head"></span>
+                <span class="player_body"></span>
+                <span class="player_arm player_arm--left"></span>
+                <span class="player_arm player_arm--right"></span>
+                <span class="player_leg player_leg--left"></span>
+                <span class="player_leg player_leg--right"></span>
+            </div>
         </main>
+        <script src="./src/game/player.js"></script>
     </body>
 </html>
