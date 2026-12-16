@@ -5,13 +5,14 @@
     if (!world || !player) return;
 
     var keys = {};
-    var x = (world.clientWidth - player.offsetWidth) / 2;
+    var x = world.clientWidth * 0.35;
     var y = world.clientHeight * 0.17;
     var speed = 220;
     var previousTime = 0;
     var nearbyTree = null;
     var chopProgress = 0;
     var chopDuration = 3;
+    var treeRegrowDelay = 10000;
 
     function getTerrainTop(screenX) {
         var width = world.clientWidth;
@@ -88,6 +89,26 @@
         player.style.bottom = y + "px";
     }
 
+    function isBlocked() {
+        var playerRect = player.getBoundingClientRect();
+        var obstacles = world.querySelectorAll(".tree:not(.is-chopped), .fire");
+
+        for (var i = 0; i < obstacles.length; i++) {
+            var obstacleRect = obstacles[i].getBoundingClientRect();
+
+            if (
+                playerRect.right > obstacleRect.left + 8 &&
+                playerRect.left < obstacleRect.right - 8 &&
+                playerRect.bottom > obstacleRect.top + 8 &&
+                playerRect.top < obstacleRect.bottom - 8
+            ) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     function updateChopping(delta) {
         if (!keys.c || !nearbyTree) {
             if (nearbyTree) {
@@ -106,9 +127,16 @@
         );
 
         if (chopProgress >= chopDuration) {
-            nearbyTree.classList.remove("is-nearby", "is-chopping");
-            nearbyTree.classList.add("is-chopped");
-            nearbyTree.style.removeProperty("--chop-progress");
+            var treeToRegrow = nearbyTree;
+
+            treeToRegrow.classList.remove("is-nearby", "is-chopped");
+            treeToRegrow.classList.add("is-chopped");
+            treeToRegrow.style.removeProperty("--chop-progress");
+
+            window.setTimeout(function () {
+                treeToRegrow.classList.remove("is-chopped");
+            }, treeRegrowDelay);
+
             nearbyTree = null;
             chopProgress = 0;
         }
@@ -127,14 +155,24 @@
         if (keys.s || keys.arrowdown) vertical -= 1;
 
         var length = Math.hypot(horizontal, vertical) || 1;
+        var previousX = x;
+        var previousY = y;
+
         x += (horizontal / length) * speed * delta;
         y += (vertical / length) * speed * delta;
 
         updatePosition();
+
+        if (isBlocked()) {
+            x = previousX;
+            y = previousY;
+            updatePosition();
+        }
+
         updateNearbyTree();
         updateChopping(delta);
         requestAnimationFrame(frame);
-    }
+        }
 
     window.addEventListener("keydown", function (event) {
         var key = event.key.toLowerCase();
