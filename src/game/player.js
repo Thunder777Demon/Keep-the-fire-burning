@@ -10,6 +10,8 @@
     var speed = 220;
     var previousTime = 0;
     var nearbyTree = null;
+    var chopProgress = 0;
+    var chopDuration = 3;
 
     function getTerrainTop(screenX) {
         var width = world.clientWidth;
@@ -38,7 +40,7 @@
         var playerRect = player.getBoundingClientRect();
         var playerX = playerRect.left + playerRect.width / 2;
         var playerY = playerRect.bottom;
-        var trees = world.querySelectorAll(".tree");
+        var trees = world.querySelectorAll(".tree:not(.is-chopped)");
         var closestTree = null;
         var closestDistance = Infinity;
 
@@ -86,6 +88,32 @@
         player.style.bottom = y + "px";
     }
 
+    function updateChopping(delta) {
+        if (!keys.c || !nearbyTree) {
+            if (nearbyTree) {
+                nearbyTree.classList.remove("is-chopping");
+                nearbyTree.style.removeProperty("--chop-progress");
+            }
+            chopProgress = 0;
+            return;
+        }
+
+        chopProgress += delta;
+        nearbyTree.classList.add("is-chopping");
+        nearbyTree.style.setProperty(
+            "--chop-progress",
+            Math.min(chopProgress / chopDuration, 1) * 100 + "%"
+        );
+
+        if (chopProgress >= chopDuration) {
+            nearbyTree.classList.remove("is-nearby", "is-chopping");
+            nearbyTree.classList.add("is-chopped");
+            nearbyTree.style.removeProperty("--chop-progress");
+            nearbyTree = null;
+            chopProgress = 0;
+        }
+    }
+
     function frame(time) {
         var delta = previousTime ? Math.min((time - previousTime) / 1000, 0.05) : 0;
         previousTime = time;
@@ -104,13 +132,14 @@
 
         updatePosition();
         updateNearbyTree();
+        updateChopping(delta);
         requestAnimationFrame(frame);
     }
 
     window.addEventListener("keydown", function (event) {
         var key = event.key.toLowerCase();
 
-        if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(key)) {
+        if (["w", "a", "s", "d", "c", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(key)) {
             event.preventDefault();
             keys[key] = true;
         }

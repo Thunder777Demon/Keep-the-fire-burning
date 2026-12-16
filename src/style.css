@@ -319,3 +319,27 @@ body {
     form { opacity: 0.7; }
     to { opacity: 1; }
 }
+
+.tree.is-chopping::before {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    top: -14px;
+    left: 5%;
+    width: 90%;
+    height: 9px;
+    border: 1px solid #79502f;
+    background: linear-gradient(
+        to right,
+        #e87932 var(--chop-progress, 0%),
+        #fff var(--chop-progress, 0%)
+    );
+}
+
+.tree.is-chopped .tree_crown {
+    display: none;
+}
+
+.tree.is_chopped .tree_trunk {
+    height: 12%;
+}
