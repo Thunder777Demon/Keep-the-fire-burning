@@ -10,12 +10,36 @@
     var speed = 220;
     var previousTime = 0;
 
+    function getTerrainTop(screenX) {
+        var width = world.clientWidth;
+        var height = world.clientHeight;
+        var top = height * 0.54;
+        var hills = [
+            { left: -width * 0.12, width: width * 0.72, top: height * 0.42, height: height * 0.24 },
+            { left: width * 0.10, width: width * 0.76, top: height * 0.41, height: height * 0.27 }
+        ];
+
+        for (var i = 0; i < hills.length; i++) {
+            var hill = hills[i];
+            var position = (screenX - (hill.left + hill.width / 2)) / (hill.width / 2);
+
+            if (Math.abs(position) <= 1) {
+                var surface = hill.top + (hill.height / 2) *
+                    (1 - Math.sqrt(1 - position * position));
+                top = Math.min(top, surface);
+            }
+        }
+
+        return top;
+    }
+
     function updatePosition() {
         var maxX = world.clientWidth - player.offsetWidth;
         x = Math.max(0, Math.min(x, maxX));
-        var maxY = world.clientHeight * 0.46;
+        var playerCenterX = x + player.offsetWidth / 2;
+        var terrainTop = getTerrainTop(playerCenterX);
+        var maxY = world.clientHeight - terrainTop;
 
-        x = Math.max(player.offsetWidth / 2, Math.min(x, maxX));
         y = Math.max(0, Math.min(y, maxY));
 
         player.style.left = x + "px";
