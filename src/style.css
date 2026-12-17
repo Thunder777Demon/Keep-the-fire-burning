@@ -343,3 +343,26 @@ body {
 .tree.is_chopped .tree_trunk {
     height: 12%;
 }
+
+.branch {
+    position: absolute;
+    z-index: 3;
+    width: 22px;
+    height: 7px;
+    border: 2px solid #8b6645;
+    background: #b88d62;
+    transform-origin: center;
+    pointer-events: non;
+}
+
+.brance::after {
+    content: "";
+    position: absolute;
+    right: 1px;
+    bottom: 3px;
+    width: 7px;
+    height: 4px;
+    border: 1px solid #6f8e5d;
+    background: #94b980;
+    transform: rotate(-30deg);
+}

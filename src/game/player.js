@@ -13,6 +13,8 @@
     var chopProgress = 0;
     var chopDuration = 3;
     var treeRegrowDelay = 10000;
+    var branchCount = 0;
+    var treeHarvests = new WeakMap();
 
     function getTerrainTop(screenX) {
         var width = world.clientWidth;
@@ -137,9 +139,44 @@
                 treeToRegrow.classList.remove("is-chopped");
             }, treeRegrowDelay);
 
+            dropBranches(treeToRegrow);
+
             nearbyTree = null;
             chopProgress = 0;
         }
+    }
+
+    function dropBranches(tree) {
+        var treeRect = tree.getBoundingClientRect();
+        var worldRect = world.getBoundingClientRect();
+        var harvest = treeHarvests.get(tree) || 0;
+        treeHarvests.set(tree, harvest + 1);
+
+        var treeCenterX = treeRect.left - worldRect.left + treeRect.width / 2;
+        var direction = treeCenterX < world.clientWidth / 2 ? 1: -1;
+        var clusterShift = harvest === 0 ? 0: direction * 64;
+        var offsets = [
+            { x: -24, y: 0, rotation: -18 },
+            { x: 0, y: 2, rotation: 8 },
+            { x: 24, y: 4, rotation: 22 }
+        ];
+
+        offsets.forEach(function (offset) {
+            var branch = document.createElement("div");
+            branch.className = "branch";
+            branchCount += 1;
+            branch.dataset.branchId = "branch-" + branchCount;
+
+            var left = treeCenterX + clusterShift + offset.x - 11;
+            left = Math.max(0, Math.min(left, world.clientWidth - 22));
+
+            branch.style.left = left + "px";
+            branch.style.bottom =
+                worldRect.bottom - treeRect.bottom - offset.y + "px";
+            branch.style.transform = "rotate(" + offset.rotation + "deg)";
+
+            world.appendChild(branch);
+        });
     }
 
     function frame(time) {
