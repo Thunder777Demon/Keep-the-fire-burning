@@ -14,6 +14,7 @@
     var chopDuration = 3;
     var treeRegrowDelay = 10000;
     var branchCount = 0;
+    var hoveredBranch = null;
     var treeHarvests = new WeakMap();
 
     function getTerrainTop(screenX) {
@@ -179,6 +180,22 @@
         });
     }
 
+    function updateHoveredBranch(event) {
+        if (hoveredBranch) {
+            hoveredBranch.classList.remove("is-branch-hovered");
+        }
+
+        var target = event.target.closest
+            ? event.target.closest(".branch")
+            : null;
+
+        hoveredBranch = target;
+
+        if (hoveredBranch) {
+            hoveredBranch.classList.add("is-branch-hovered");
+        }
+    }
+
     function frame(time) {
         var delta = previousTime ? Math.min((time - previousTime) / 1000, 0.05) : 0;
         previousTime = time;
@@ -210,6 +227,16 @@
         updateChopping(delta);
         requestAnimationFrame(frame);
         }
+
+    world.addEventListener("mousemove", updateHoveredBranch);
+
+    world.addEventListener("mouseleave", function () {
+        if (hoveredBranch) {
+            hoveredBranch.classList.remove("is-branch-hovered");
+        }
+
+        hoveredBranch = null;
+    })
 
     window.addEventListener("keydown", function (event) {
         var key = event.key.toLowerCase();

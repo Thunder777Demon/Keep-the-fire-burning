@@ -366,3 +366,9 @@ body {
     background: #94b980;
     transform: rotate(-30deg);
 }
+
+.branch.is-branch-hovered {
+    border-color: #e87932;
+    background: #d4ad84;
+    box-shadow: 0 0 12px #fff1c8, 0 0 4px #e87932;
+}
