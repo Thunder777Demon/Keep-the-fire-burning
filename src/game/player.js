@@ -322,6 +322,8 @@
 
         if (fireMeter) {
             fireMeter.setAttribute("aria-valuenow", Math.round(fireFuel));
+            fireMeter.classList.toggle("fire-meter--low", fireFuel <= 40);
+            fireMeter.classList.toggle("fire-meter--critical", fireFuel <= 15);
         }
 
         if (fireElement) {

@@ -434,3 +434,11 @@ body {
 .game-over_restart:hover {
     background: #c6e0b7;
 }
+
+.fire-meter--low .fire-meter_fill {
+    background: linear-gradient(90deg, #f3b05f, #f18a50);
+}
+
+.fire-meter--critical .fire-meter_fill {
+    background: linear-gradient(90deg, #d86f62, #b95454);
+}
