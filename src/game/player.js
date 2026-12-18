@@ -17,6 +17,10 @@
     var hoveredBranch = null;
     var carriedBranch = null;
     var treeHarvests = new WeakMap();
+    var fireFuel = 100;
+    var fireDrainPerSecond = 0.5;
+    var fireMeterFill = document.querySelector(".fire-meter_fill");
+    var fireMeter = document.querySelector(".fire-meter");
 
     function getTerrainTop(screenX) {
         var width = world.clientWidth;
@@ -274,8 +278,21 @@
 
         updateNearbyTree();
         updateChopping(delta);
+        updateFireFuel(delta);
         requestAnimationFrame(frame);
+    }
+
+    function updateFireFuel(delta) {
+        fireFuel = Math.max(0, fireFuel - fireDrainPerSecond * delta);
+
+        if (fireMeterFill) {
+            fireMeterFill.style.width = fireFuel + "%";
         }
+
+        if (fireMeter) {
+            fireMeter.setAttribute("aria-valuenow", Math.round(fireFuel));
+        }
+    }
 
     world.addEventListener("mousemove", updateHoveredBranch);
 
@@ -285,7 +302,7 @@
         }
 
         hoveredBranch = null;
-    })
+    });
 
     window.addEventListener("keydown", function (event) {
         var key = event.key.toLowerCase();

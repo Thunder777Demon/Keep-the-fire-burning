@@ -216,8 +216,10 @@ body {
 .fire-meter {
     position: absolute;
     z-index: 4;
-    top: 18px;
-    left: 18px;
+    top: auto;
+    left: 50%;
+    bottom: calc(12% + 150px);
+    transform: translateX(-50%);
     width: clamp(130px, 20vw, 190px);
     height: 18px;
     padding: 3px;
