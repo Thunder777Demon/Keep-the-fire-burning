@@ -20,6 +20,7 @@
     var fireFuel = 100;
     var fireDrainPerSecond = 0.5;
     var fireMeterFill = document.querySelector(".fire-meter_fill");
+    var fireElement = document.querySelector(".fire");
     var fireMeter = document.querySelector(".fire-meter");
 
     function getTerrainTop(screenX) {
@@ -292,6 +293,11 @@
 
         if (fireMeter) {
             fireMeter.setAttribute("aria-valuenow", Math.round(fireFuel));
+        }
+
+        if (fireElement) {
+            fireElement.classList.toggle("fire--low", fireFuel <= 40);
+            fireElement.classList.toggle("fire--critical", fireFuel <= 15);
         }
     }
 
