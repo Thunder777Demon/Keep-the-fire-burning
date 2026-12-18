@@ -23,6 +23,8 @@
     var fireMeterFill = document.querySelector(".fire-meter_fill");
     var fireElement = document.querySelector(".fire");
     var fireMeter = document.querySelector(".fire-meter");
+    var dayNightElapsed = 0;
+    var dayNightCycleSeconds = 240;
 
     function getTerrainTop(screenX) {
         var width = world.clientWidth;
@@ -258,11 +260,28 @@
         carriedBranch.remove();
         carriedBranch = null;
     }
+
+    function updateDayNight(delta) {
+        dayNightElapsed = (dayNightElapsed + delta) % dayNightCycleSeconds;
+
+        var nightOpacity = 0;
+
+        if (dayNightElapsed >= 90 && dayNightElapsed < 120) {
+            nightOpacity = (dayNightElapsed - 90) / 30;
+        }else if (dayNightElapsed >= 120 && dayNightElapsed < 210) {
+            nightOpacity = 1;
+        }else if (dayNightElapsed >= 210) {
+            nightOpacity = 1 - (dayNightElapsed - 210) / 30;
+        }
+
+        world.style.setProperty("--night-opacity", nightOpacity);
+    }
  
     function frame(time) {
         if (gameEnded) return;
         var delta = previousTime ? Math.min((time - previousTime) / 1000, 0.05) : 0;
         previousTime = time;
+        updateDayNight(delta);
 
         var horizontal = 0;
         var vertical = 0;

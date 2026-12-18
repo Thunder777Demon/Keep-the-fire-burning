@@ -451,3 +451,48 @@ body {
     0%, 100% { filter: none; }
     50% { filter: drop-shadow(0 0 18px #ffbd78); }
 }
+
+.world::before,
+.world::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.world::before {
+    z-index: 7;
+    background: rgba(16, 25, 48, 0.82);
+    opacity: var(--night-opacity, 0);
+    -webkit-mask-image: radial-gradient(ellipse 220px 170px at 50% 78%, transparent 35%, #000 100%);
+    mask-image: radial-gradient(ellipse 220px 170px at 50% 78%, transparent 35%, #000 100%);
+}
+
+.world::after {
+    z-index: 8;
+    opacity: var(--night-opacity, 0);
+    background-image:
+        radial-gradient(2px 2px at 10% 15%, white 99%, transparent),
+        radial-gradient(2px 2px at 24% 32%, white 99%, transparent),
+        radial-gradient(2px 2px at 44% 12%, white 99%, transparent),
+        radial-gradient(2px 2px at 68% 24%, white 99%, transparent),
+        radial-gradient(2px 2px at 83% 13%, white 99%, transparent),
+        radial-gradient(2px 2px at 92% 38%, white 99%, transparent);
+}
+
+.sun {
+    opacity: calc(1 - var(--night-opacity, 0));
+}
+
+.moon {
+    position: absolute;
+    z-index: 9;
+    top: 9%;
+    right: 12%;
+    width: clamp(38px, 6vw, 66px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #f5f0d2;
+    box-shadow: 0 0 18px #e8edff88;
+    opacity: var(--night-opacity, 0);
+}
