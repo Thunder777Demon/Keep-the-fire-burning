@@ -372,3 +372,9 @@ body {
     background: #d4ad84;
     box-shadow: 0 0 12px #fff1c8, 0 0 4px #e87932;
 }
+
+.branch.is-carried {
+    z-index: 6;
+    pointer-events: none;
+    box-shadow: none;
+}

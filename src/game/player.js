@@ -202,12 +202,13 @@
 
         carriedBranch = hoveredBranch;
         carriedBranch.classList.remove("is-branch-hovered");
+        carriedBranch.classList.add("is-carried");
         hoveredBranch = null;
 
         carriedBranch.style.position = "absolute";
         carriedBranch.style.left = "50%";
         carriedBranch.style.bottom = "55px";
-        carriedBranch.style.transform = "rotate(-12deg)";
+        carriedBranch.style.transform = "rotate(-35deg)";
         player.appendChild(carriedBranch);
     }
 
