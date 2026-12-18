@@ -295,9 +295,23 @@
         var overlay = document.createElement("div");
         overlay.className = "game-over";
         overlay.setAttribute("role", "status");
-        overlay.textContent = "The fire went out";
+
+        var message = document.createElement("div");
+        message.className = "game-over_content";
+        message.textContent = "The fire went out";
+
+        var restartButton = document.createElement("button");
+        restartButton.className = "game-over_restart";
+        restartButton.type = "button";
+        restartButton.textContent = "Restart";
+        restartButton.addEventListener("click", function () {
+            window.location.reload();
+        });
+
+        overlay.appendChild(message);
+        overlay.appendChild(restartButton);
         world.appendChild(overlay);
-    }
+       }
 
     function updateFireFuel(delta) {
         fireFuel = Math.max(0, fireFuel - fireDrainPerSecond * delta);

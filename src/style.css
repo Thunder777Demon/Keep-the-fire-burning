@@ -415,3 +415,22 @@ body {
     color: #80462f;
     font: bold clamp(20px, 4vw, 36px) "Courier New", monospace;
 }
+
+.game-over_content {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+}
+
+.game-over_restart {
+    padding: 10px 20px;
+    border: 2px solid #8d6645;
+    background: #d8edcf;
+    color: #543c2b;
+    font: bold 16px "Courier New", monospace;
+    cursor: pointer;
+}
+
+.game-over_restart:hover {
+    background: #c6e0b7;
+}
