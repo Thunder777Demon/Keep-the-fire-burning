@@ -18,6 +18,7 @@
     var carriedBranch = null;
     var treeHarvests = new WeakMap();
     var fireFuel = 100;
+    var gameEnded = false;
     var fireDrainPerSecond = 0.5;
     var fireMeterFill = document.querySelector(".fire-meter_fill");
     var fireElement = document.querySelector(".fire");
@@ -252,6 +253,7 @@
     }
  
     function frame(time) {
+        if (gameEnded) return;
         var delta = previousTime ? Math.min((time - previousTime) / 1000, 0.05) : 0;
         previousTime = time;
 
@@ -284,6 +286,19 @@
         requestAnimationFrame(frame);
     }
 
+    function endGame() {
+        if (gameEnded) return;
+
+        gameEnded = true;
+        keys = {};
+
+        var overlay = document.createElement("div");
+        overlay.className = "game-over";
+        overlay.setAttribute("role", "status");
+        overlay.textContent = "The fire went out";
+        world.appendChild(overlay);
+    }
+
     function updateFireFuel(delta) {
         fireFuel = Math.max(0, fireFuel - fireDrainPerSecond * delta);
 
@@ -299,6 +314,10 @@
             fireElement.classList.toggle("fire--low", fireFuel <= 40);
             fireElement.classList.toggle("fire--critical", fireFuel <= 15);
         }
+
+        if (fireFuel <=0) {
+            endGame();
+        } 
     }
 
     world.addEventListener("mousemove", updateHoveredBranch);
