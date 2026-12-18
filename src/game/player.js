@@ -239,6 +239,7 @@
 
     function deliverBranchToFire() {
         if (!carriedBranch || !isPlayerNearFire()) return;
+        fireFuel = Math.min(100, fireFuel + 5);
 
         var fire = world.querySelector(".fire");
         var fuelLog = document.createElement("span");
