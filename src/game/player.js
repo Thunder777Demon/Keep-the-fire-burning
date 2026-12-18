@@ -212,6 +212,39 @@
         player.appendChild(carriedBranch);
     }
 
+    function isPlayerNearFire() {
+        var fire = world.querySelector(".fire");
+        if (!fire) return false;
+
+        var playerRect = player.getBoundingClientRect();
+        var fireRect = fire.getBoundingClientRect();
+
+        var gapX = Math.max(
+            fireRect.left - playerRect.right,
+            playerRect.left - fireRect.right,
+            0
+        );
+        var gapY = Math.max(
+            fireRect.top - playerRect.bottom,
+            playerRect.top - fireRect.bottom,
+            0
+        );
+
+        return Math.hypot(gapX, gapY) <= 70;
+    }
+
+    function deliverBranchToFire() {
+        if (!carriedBranch || !isPlayerNearFire()) return;
+
+        var fire = world.querySelector(".fire");
+        var fuelLog = document.createElement("span");
+        fuelLog.className = "fire-fuel-log";
+        fire.appendChild(fuelLog);
+
+        carriedBranch.remove();
+        carriedBranch = null;
+    }
+ 
     function frame(time) {
         var delta = previousTime ? Math.min((time - previousTime) / 1000, 0.05) : 0;
         previousTime = time;
@@ -262,7 +295,11 @@
             keys[key] = true;
 
             if (key === "g" && !event.repeat) {
-                grabHoveredBranch();
+                if (carriedBranch) {
+                    deliverBranchToFire();
+                } else {
+                    grabHoveredBranch();
+                }
             }
         }
     });
