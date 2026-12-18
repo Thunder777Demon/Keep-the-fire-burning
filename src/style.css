@@ -442,3 +442,12 @@ body {
 .fire-meter--critical .fire-meter_fill {
     background: linear-gradient(90deg, #d86f62, #b95454);
 }
+
+.fire.fire--fueled {
+    animation: fire-fueled-pulse 0.7s ease-out;
+}
+
+@keyframes fire-fueled-pulse {
+    0%, 100% { filter: none; }
+    50% { filter: drop-shadow(0 0 18px #ffbd78); }
+}

@@ -247,6 +247,13 @@
         var fuelLog = document.createElement("span");
         fuelLog.className = "fire-fuel-log";
         fire.appendChild(fuelLog);
+        fire.classList.remove("fire--fueled");
+        void fire.offsetWidth;
+        fire.classList.add("fire--fueled");
+
+        window.setTimeout(function () {
+            fire.classList.remove("fire--fueled");
+        }, 700);
 
         carriedBranch.remove();
         carriedBranch = null;
