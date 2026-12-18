@@ -15,6 +15,7 @@
     var treeRegrowDelay = 10000;
     var branchCount = 0;
     var hoveredBranch = null;
+    var carriedBranch = null;
     var treeHarvests = new WeakMap();
 
     function getTerrainTop(screenX) {
@@ -196,6 +197,20 @@
         }
     }
 
+    function grabHoveredBranch() {
+        if (!hoveredBranch || carriedBranch) return;
+
+        carriedBranch = hoveredBranch;
+        carriedBranch.classList.remove("is-branch-hovered");
+        hoveredBranch = null;
+
+        carriedBranch.style.position = "absolute";
+        carriedBranch.style.left = "50%";
+        carriedBranch.style.bottom = "55px";
+        carriedBranch.style.transform = "rotate(-12deg)";
+        player.appendChild(carriedBranch);
+    }
+
     function frame(time) {
         var delta = previousTime ? Math.min((time - previousTime) / 1000, 0.05) : 0;
         previousTime = time;
@@ -241,9 +256,13 @@
     window.addEventListener("keydown", function (event) {
         var key = event.key.toLowerCase();
 
-        if (["w", "a", "s", "d", "c", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(key)) {
+        if (["w", "a", "s", "d", "c", "g", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(key)) {
             event.preventDefault();
             keys[key] = true;
+
+            if (key === "g" && !event.repeat) {
+                grabHoveredBranch();
+            }
         }
     });
 
